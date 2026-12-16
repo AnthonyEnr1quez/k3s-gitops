@@ -29,7 +29,7 @@ spec:
           app:
             image:
               repository: docker.io/mbentley/omada-controller
-              tag: 5.15.24.19@sha256:908a4e38ff273b0be77db5525237cf039f724c169f33d3be8b32f3acf34bbe2b
+              tag: 6.4.0.53@sha256:b1d2649d81567de0e57c5ce06eb546befa06959763cdaff9583d19b92b235be7
             env:
               TZ: America/Chicago
               SHOW_SERVER_LOGS: true
