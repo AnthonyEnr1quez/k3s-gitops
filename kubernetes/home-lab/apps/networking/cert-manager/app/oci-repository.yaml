@@ -12,4 +12,4 @@ spec:
     operation: copy
   url: oci://quay.io/jetstack/charts/cert-manager
   ref:
-    tag: v1.21.4
+    tag: v1.22.0
