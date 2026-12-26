@@ -80,7 +80,7 @@ spec:
           main:
             image:
               repository: ghcr.io/gabeduartem/blocky-ui
-              tag: 2.0.0@sha256:fb614982e1a28674e242dba14b804a4e19cec54034b9c5f36ef35a245a1758cf
+              tag: 2.4.0@sha256:8d8a2f944d6fef27bf9accc2b5565df6bd5fc470ea3d3a2117c3e86433ba9596
             env:
               BLOCKY_API_URL: "http://{{ .Release.Name }}-app:4000"
             probes:
