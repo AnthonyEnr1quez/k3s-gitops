@@ -31,14 +31,14 @@ spec:
         enabled: true
         image:
           repository: ghcr.io/nicolaka/netshoot
-          tag: v0.15@sha256:47b907d662d139d1e2f22bfe14f4efca1e3f1feed283572f47c970c780c03b61 
+          tag: v0.17@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a 
       vpn:
         enabled: true
         type: gluetun
         gluetun:
           image:
             repository: ghcr.io/qdm12/gluetun
-            tag: v3.41.0@sha256:6b54856716d0de56e5bb00a77029b0adea57284cf5a466f23aad5979257d3045
+            tag: v3.41.4@sha256:b395fc6795b153dbbbee49e30a44b3684dc111e924d4ccdf0b48d9c42a40a3f6
         env:
           - name: VPN_TYPE
             value: wireguard
@@ -92,6 +92,8 @@ spec:
       VPN_LOCAL_CIDRS: "10.42.0.0/16 10.43.0.0/16"
       NOT_ROUTED_TO_GATEWAY_CIDRS: "10.42.0.0/16 10.43.0.0/16"
       DNS_LOCAL_CIDRS: "local"
+      # v1.13.0 embeds a stale 2019 root trust anchor; re-enable after upgrading it.
+      GATEWAY_ENABLE_DNSSEC: "false"
       IPTABLES_NFT: "no"
     webhook:
       image:

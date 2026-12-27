@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/calibrain/shelfmark
-              tag: v1.0.2@sha256:130252047eaf1e4fc813c73b3250e4b6f0f244f8d2de8d42bf5380bddca643b7
+              tag: v1.9.1@sha256:6dfa08d02fa72876f3420d39ab482dbe9613a09998d00048dd9ae26b5a297267
             # for non root
             command:
               - gunicorn
@@ -49,11 +49,13 @@ spec:
               - shelfmark.main:app
             env:
               TZ: America/Chicago
-              # CALIBRE_WEB_URL:
+              CALIBRE_WEB_URL: https://calibre.${INTERNAL_HOSTNAME}
               SEARCH_MODE: universal
-              METADATA_PROVIDER: openlibrary
+              HARDCOVER_ENABLED: true
+              METADATA_PROVIDER: hardcover
               INGEST_DIR: /data/media/books/import
               MAX_CONCURRENT_DOWNLOADS: 5
+              AUTO_OPEN_DOWNLOADS_SIDEBAR: true
               OPENLIBRARY_ENABLED: true
               PROWLARR_ENABLED: true
               PROWLARR_URL: http://prowlarr:9696
@@ -62,6 +64,8 @@ spec:
               PROWLARR_TORRENT_CLIENT: qbittorrent
               QBITTORRENT_URL: http://qbittorrent:8080
               QBITTORRENT_CATEGORY: books
+              HARDLINK_TORRENTS: true
+              AUTH_METHOD: builtin # local
             envFrom:
               - secretRef:
                   name: *app
@@ -103,6 +107,19 @@ spec:
             sectionName: https
         hostnames:
           - "{{ .Release.Name }}.${INTERNAL_HOSTNAME}"
+        rules:
+          - backendRefs:
+            - name: *app
+              port: *port
+      external:
+        enabled: true
+        kind: HTTPRoute
+        parentRefs:
+          - name: envoy-external
+            namespace: networking
+            sectionName: https
+        hostnames:
+          - "{{ .Release.Name }}.${EXTERNAL_HOSTNAME}"
         rules:
           - backendRefs:
             - name: *app

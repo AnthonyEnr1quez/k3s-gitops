@@ -24,7 +24,7 @@ spec:
     controller:
       image:
         repository: registry.k8s.io/sig-storage/snapshot-controller
-        tag: v8.4.0@sha256:b845f4bbc34d70bd84e92f8021f47704df1de3dbabbd8289969651360b39d605
+        tag: v8.7.1@sha256:d3c3893704c86f0fe428a6429c705b7103a653bea151db0fc5ab0fdb25bb2290
       replicaCount: 3
       args:
         leaderElection: true

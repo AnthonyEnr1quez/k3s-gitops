@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/home-operations/qbittorrent
-              tag: 5.1.4@sha256:56ecd30a7f5e1357daf5eea2a6935134d329b7b268a3a9b9c67041b65fb87fc6
+              tag: 5.3.2@sha256:521b3d7d413eef94113ae9fde15c7589fc83480754a279d2da87d45b4d8b53f3
             env:
               QBITTORRENT__PORT: &port 8080
               QBT_Preferences__WebUI__AlternativeUIEnabled: true
@@ -44,12 +44,13 @@ spec:
           vuetorrent:
             image:
               repository: registry.k8s.io/git-sync/git-sync
-              tag: v4.5.1@sha256:1df295fdab03031f932f2b7dae82fa19bd77334e2510c311bbdfc7e09ef49ece
+              tag: v4.8.1@sha256:6eabb33faf08810811756f364a8e2ec9a3a2622363352e469f7bef78cc2294f5
             args:
               - --repo=https://github.com/VueTorrent/VueTorrent
               - --ref=latest-release
               - --period=24h
-              - --root=/addons
+              - --root=/addons/git-sync
+              - --link=/addons/VueTorrent
             resources:
               requests:
                 cpu: 10m

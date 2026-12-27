@@ -30,7 +30,7 @@ spec:
           api:
             image:
               repository: ghcr.io/karlomikus/barassistant
-              tag: 5.12.0@sha256:8f80842ba68204331583bde2cda1eed9bcaf8adee748eac9b8a8d7f8c9e125ca
+              tag: 6.17.1@sha256:352b5d4ad44591093166a936bb81a5847bd77bb5c38b28952733738634941f9b
             env:
               TZ: America/Chicago
               APP_URL: &api-url "https://{{ .Release.Name }}.${INTERNAL_HOSTNAME}/bar"
@@ -47,7 +47,7 @@ spec:
           cache:
             image:
               repository: public.ecr.aws/docker/library/redis
-              tag: 8.4.0@sha256:73dad4271642c5966db88db7a7585fae7cf10b685d1e48006f31e0294c29fdd7
+              tag: 8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
             command: redis-server
             env:
               REDIS_REPLICATION_MODE: master
@@ -60,7 +60,7 @@ spec:
           search:
             image:
               repository: docker.io/getmeili/meilisearch
-              tag: v1.34.3@sha256:82767d2afc4fb6c3e4ebadb134ca6ef5687c894ae9e152928619393b1f331681
+              tag: v1.60.2@sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
             env:
               MEILI_ENV: production
               MEILI_MASTER_KEY:
@@ -69,7 +69,7 @@ spec:
                     name: "{{ .Release.Name }}-config"
                     key: MEILISEARCH_KEY
               MEILI_NO_ANALYTICS: true
-              MEILI_EXPERIMENTAL_DUMPLESS_UPGRADE: true
+              MEILI_UPGRADE_DB: true
         pod:
           nodeSelector:
             kubernetes.io/hostname: ${NODE}
@@ -78,7 +78,7 @@ spec:
           salt-rim:
             image:
               repository: ghcr.io/karlomikus/salt-rim
-              tag: 4.13.0@sha256:29902e855153766216360e40f5c100169d9da57dd277644ca32da15be6cdcf38
+              tag: 5.15.1@sha256:ec316d168789fbd16a36c40a390e594c516df9a40ebbb56cc2948b556e1ecd2e
             env:
               API_URL: *api-url
               MEILISEARCH_URL: "https://{{ .Release.Name }}.${INTERNAL_HOSTNAME}/search"

@@ -34,7 +34,7 @@ spec:
           server:
             image:
               repository: quay.io/aminvakil/alpine-nfs-server
-              tag: latest@sha256:38aba2dfc6665867ea693055b0c7dd05fa7c1c27f6843bddd37891706cc68879
+              tag: latest@sha256:37c4f0ad6dec3228be70c0a289d77ec2faa1aa73247464e78ac456c3df8a0d6c
             env:
               TZ: America/Chicago
               SHARED_DIRECTORY: &path /nfsshare

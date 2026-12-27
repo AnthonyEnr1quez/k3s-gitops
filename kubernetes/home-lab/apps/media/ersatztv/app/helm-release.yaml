@@ -31,11 +31,12 @@ spec:
     controllers:
       ersatztv:
         type: statefulset
+        replicas: 0
         containers:
           app:
             image:
               repository: ghcr.io/ersatztv/ersatztv
-              tag: v25.9.0@sha256:abeaae053c58ab3dce5e4771a1fe61f84b49d58360a110824698aa88402d055f
+              tag: v26.3.0@sha256:7c402e5f348184359e0951b44d55fb6db3df671fa77fc91dcbd609034d28778b
             env:
               TZ: America/Chicago
               XDG_DATA_HOME: /config ## https://features.ersatztv.org/posts/4/allow-docker-to-run-as-non-root-user
@@ -51,18 +52,18 @@ spec:
               readOnlyRootFilesystem: true
               capabilities: { drop: ["ALL"] }
             resources:
-              # claims:
-              #   - name: gpu
+              claims:
+                - name: gpu
               requests:
                 cpu: 10m
               # limits:
               #   memory: 4G
     defaultPodOptions:
-      # nodeSelector:
-      #   kubernetes.io/hostname: ${NODE}
-      # resourceClaims:
-      #   - name: gpu
-      #     resourceClaimName: ersatztv
+      nodeSelector:
+        kubernetes.io/hostname: ${NODE}
+      resourceClaims:
+        - name: gpu
+          resourceClaimName: ersatztv
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
@@ -92,9 +93,7 @@ spec:
               port: *port
     persistence:
       config:
-        type: emptyDir
-      # config:
-      #   existingClaim: "{{ .Release.Name }}"
+        existingClaim: "{{ .Release.Name }}"
       data:
         enabled: true
         existingClaim: nfs-data

@@ -32,16 +32,18 @@ spec:
           app:
             image:
               repository: ghcr.io/crocodilestick/calibre-web-automated
-              tag: V3.1.4@sha256:577e846f104fd21453ef306eefb4a95dd95b3b9ddd2463a150944494284da0fd
+              tag: v4.6.0@sha256:c31a738b6d5ec6982c050063dd3f063b6943eb1051fc81144789f840d9093a8d
             env:
-              # CALIBRE_OVERRIDE_DATABASE_PATH: /config/metadata.db
               TZ: America/Chicago
-              PUID: 1000
-              PGID: 1000
+              PUID: ${VOLSYNC_PUID}
+              PGID: ${VOLSYNC_PGID}
               CACHE_DIR: /cache
-              # NETWORK_SHARE_MODE: "true"
-              # S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
+              CWA_WATCH_MODE: poll
+              S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
               S6_READ_ONLY_ROOT: "1"
+            envFrom:
+              - secretRef:
+                  name: *app
             probes:
               liveness: &probes
                 enabled: true
@@ -88,11 +90,10 @@ spec:
       securityContext:
         runAsNonRoot: false
         runAsUser: 0
-        runAsGroup: 1000
-        fsGroup: 1000
+        runAsGroup: ${VOLSYNC_PUID}
+        fsGroup: ${VOLSYNC_PGID}
         fsGroupChangePolicy: OnRootMismatch
-        seccompProfile:
-          type: RuntimeDefault
+        seccompProfile: { type: RuntimeDefault }
     service:
       app:
         controller: *app
@@ -116,14 +117,23 @@ spec:
     persistence:
       config:
         existingClaim: "{{ .Release.Name }}"
-      books:
+        advancedMounts:
+          calibre:
+            app:
+              - path: /config
+                subPath: config
+              - path: /calibre-library
+                subPath: library
+      data:
         enabled: true
         existingClaim: nfs-data
         advancedMounts:
           calibre:
             app:
+              - path: /cwa-book-ingest
+                subPath: media/books/import
               - path: /books
-                subPath: media/books
+                subPath: media/books/library
       tmpfs:
         type: emptyDir
         globalMounts:
