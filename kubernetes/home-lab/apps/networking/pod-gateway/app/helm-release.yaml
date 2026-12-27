@@ -72,28 +72,13 @@ spec:
       webhook:
         # Chart v7 changes the Deployment selector, which Kubernetes cannot update in place.
         suffix: admission
-        strategy: RollingUpdate
         containers:
           main:
             image:
               repository: ghcr.io/angelnu/gateway-admision-controller
               tag: v3.12.0@sha256:6f6ab596afd5fef0ca4648eadfb21cd37ba86fa5afa8b85edcc072976a61fbed
-    service:
-      # Existing routed pods still resolve pod-gateway; new pods use pod-gateway-main.
-      legacy:
-        forceRename: "{{ .Release.Name }}"
-        controller: main
-        type: ClusterIP
-        clusterIP: None
-        ports:
-          http:
-            port: 4789
-            protocol: UDP
     networkpolicies:
       main:
-        enabled: true
-        controller: main
-        policyTypes: [Egress]
         rules:
           egress:
             - to:
