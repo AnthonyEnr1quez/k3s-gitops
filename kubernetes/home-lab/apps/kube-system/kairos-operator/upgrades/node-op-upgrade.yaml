@@ -2,9 +2,9 @@
 apiVersion: operator.kairos.io/v1alpha1
 kind: NodeOpUpgrade
 metadata:
-  name: hadron-v0-6-3-kairos-v4-4-0-k3s-v1-37-1
+  name: hadron-v0-6-3-kairos-v4-7-4-k3s-v1-37-4
 spec:
-  image: quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.4.0-k3s-v1.37.1-k3s1
+  image: quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.7.4-k3s-v1.37.4-k3s1
   nodeSelector:
     matchLabels:
       kairos.io/managed: "true"
