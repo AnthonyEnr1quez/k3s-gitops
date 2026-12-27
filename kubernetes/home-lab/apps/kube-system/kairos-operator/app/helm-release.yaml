@@ -10,12 +10,18 @@ spec:
   interval: 1h
   maxHistory: 3
   install:
+    crds: CreateReplace
     remediation:
       retries: 3
   upgrade:
+    crds: CreateReplace
     cleanupOnFail: true
     remediation:
       retries: 3
   uninstall:
     keepHistory: false
   values:
+    # v0.5.0 stops rendering the release namespace by default. Keep it in the
+    # chart manifest so Helm does not attempt to delete the existing resource.
+    namespace:
+      create: true

@@ -72,6 +72,9 @@ spec:
           mgmt-https:
             port: *manage-https
             protocol: TCP
+          fw-upgrade:
+            port: 8044
+            protocol: TCP
           # portal-http:
           #   port: 8888
           #   protocol: TCP
@@ -102,6 +105,9 @@ spec:
             protocol: TCP
           eap-v5-remote-control:
             port: 29816
+            protocol: TCP
+          eap-v6-manage:
+            port: 29817
             protocol: TCP
           init-check:
             port: 27001
