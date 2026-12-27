@@ -16,7 +16,7 @@ _... managed by Flux and Renovate_ :robot:
 
 | Device                          | Hostname | OS Disk Size | Data Disk Size | Ram  | Operating System       | Purpose           |
 |---------------------------------|----------|--------------|----------------|------|------------------------|-------------------|
-| HP ProDesk 600 G2 Mini i5-6500T | gulsun   | 512GB SSD    | -              | 16GB | Kairos - Hadron | Kubernetes Master |
+| HP ProDesk 600 G2 Mini i5-6500T | gulsun   | 512GB SSD    | -              | 16GB | Kairos - Hadron | Kubernetes Control Plane |
 | HP ProDesk 600 G2 Mini i5-6500T | loreto   | 512GB SSD    | -              | 32GB | Kairos - Hadron | Kubernetes Agent  |
 | HP ProDesk 600 G2 Mini i5-6600T | mina     | 160GB SSD    | 11TB HD (nfs)  | 8GB  | Kairos - Hadron | Kubernetes Agent  |
 
@@ -31,5 +31,5 @@ _... managed by Flux and Renovate_ :robot:
 ### :notebook:&nbsp; Resources
 - [k8s-at-home-search](https://nanne.dev/k8s-at-home-search/)
 - [kairos](https://kairos.io/)
-- [Hadron Linux](https://hadron-linux.io/)
+- [hadron linux](https://hadron-linux.io/)
 - [flux-cluster-template](https://github.com/onedr0p/flux-cluster-template)
