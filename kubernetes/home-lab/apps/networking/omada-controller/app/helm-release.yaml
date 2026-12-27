@@ -29,7 +29,7 @@ spec:
           app:
             image:
               repository: docker.io/mbentley/omada-controller
-              tag: 5.15.24.19@sha256:908a4e38ff273b0be77db5525237cf039f724c169f33d3be8b32f3acf34bbe2b
+              tag: 6.3.0.112@sha256:a96bc813f258abec0b3d841df51a8101168efc51e511ecfaff478f2756d9c6b9
             env:
               TZ: America/Chicago
               SHOW_SERVER_LOGS: true
@@ -72,6 +72,9 @@ spec:
           mgmt-https:
             port: *manage-https
             protocol: TCP
+          fw-upgrade:
+            port: 8044
+            protocol: TCP
           # portal-http:
           #   port: 8888
           #   protocol: TCP
@@ -102,6 +105,9 @@ spec:
             protocol: TCP
           eap-v5-remote-control:
             port: 29816
+            protocol: TCP
+          eap-v6-manage:
+            port: 29817
             protocol: TCP
           init-check:
             port: 27001
