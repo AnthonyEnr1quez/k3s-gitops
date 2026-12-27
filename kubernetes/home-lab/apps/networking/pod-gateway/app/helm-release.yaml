@@ -70,8 +70,6 @@ spec:
               capabilities:
                 add: [NET_ADMIN]
       webhook:
-        # Chart v7 changes the Deployment selector, which Kubernetes cannot update in place.
-        suffix: admission
         containers:
           main:
             image:
