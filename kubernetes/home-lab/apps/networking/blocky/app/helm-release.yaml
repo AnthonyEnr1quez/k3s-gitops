@@ -26,6 +26,8 @@ spec:
       blocky:
         replicas: 2
         strategy: RollingUpdate
+        annotations:
+          configmap.reloader.stakater.com/auto: "true"
         pod:
           hostUsers: false
           securityContext:
