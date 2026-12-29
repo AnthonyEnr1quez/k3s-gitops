@@ -22,6 +22,29 @@ spec:
       retries: 3
   uninstall:
     keepHistory: false
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: DaemonSet
+              name: metallb-speaker
+            patch: |
+              apiVersion: apps/v1
+              kind: DaemonSet
+              metadata:
+                name: metallb-speaker
+                annotations:
+                  reloader.stakater.com/auto: "true"
+          - target:
+              kind: DaemonSet
+              name: metallb-frr-k8s
+            patch: |
+              apiVersion: apps/v1
+              kind: DaemonSet
+              metadata:
+                name: metallb-frr-k8s
+                annotations:
+                  configmap.reloader.stakater.com/reload: metallb-frr-k8s-frr-startup
   values:
     controller:
       image:

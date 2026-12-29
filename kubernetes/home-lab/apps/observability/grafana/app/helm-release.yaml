@@ -19,6 +19,19 @@ spec:
       retries: 3
   uninstall:
     keepHistory: false
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: grafana
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: grafana
+                annotations:
+                  secret.reloader.stakater.com/reload: grafana-admin-creds
   values:
     admin:
       existingSecret: grafana-admin-creds
