@@ -15,7 +15,7 @@ spec:
   internalAppUrl: http://pocket-id.networking.svc.cluster.local:1411
   timezone: America/Chicago
   userManagement:
-    emailsVerified: true
+    allowUserSignups: disabled
   podSecurityContext:
     runAsNonRoot: true
     runAsUser: ${VOLSYNC_PUID}

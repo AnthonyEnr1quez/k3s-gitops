@@ -58,3 +58,49 @@ spec:
     substituteFrom:
       - kind: Secret
         name: hostnames
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: pocket-id-users
+  namespace: flux-system
+spec:
+  targetNamespace: networking
+  dependsOn:
+    - name: pocket-id
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: pocket-id
+  path: ./kubernetes/home-lab/apps/networking/pocket-id/users
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-cluster
+  wait: false
+  interval: 30m
+  retryInterval: 1m
+  timeout: 5m
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: pocket-id-groups
+  namespace: flux-system
+spec:
+  targetNamespace: networking
+  dependsOn:
+    - name: pocket-id-users
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: pocket-id
+  path: ./kubernetes/home-lab/apps/networking/pocket-id/groups
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-cluster
+  wait: false
+  interval: 30m
+  retryInterval: 1m
+  timeout: 5m

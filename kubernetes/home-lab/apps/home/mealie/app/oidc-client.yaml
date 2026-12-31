@@ -9,5 +9,8 @@ spec:
   notes: Mealie recipe manager
   callbackUrls:
     - https://mealie.${INTERNAL_HOSTNAME}/login
+  allowedUserGroups:
+    - name: admins
+      namespace: networking
   pkceEnabled: true
   skipConsent: true
