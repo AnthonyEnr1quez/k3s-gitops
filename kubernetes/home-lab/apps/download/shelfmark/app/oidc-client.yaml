@@ -1,0 +1,19 @@
+---
+# yaml-language-server: $schema=https://pocket-id-operator.pages.dev/schemas/pocketidoidcclient_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: shelfmark
+spec:
+  name: Shelfmark
+  callbackUrls: &callbackUrls
+    - https://shelfmark.${INTERNAL_HOSTNAME}/api/auth/oidc/callback
+    - https://shelfmark.${EXTERNAL_HOSTNAME}/api/auth/oidc/callback
+  logoutCallbackUrls: *callbackUrls
+  allowedUserGroups:
+    - name: admins
+      namespace: networking
+    - name: family
+      namespace: networking
+  pkceEnabled: true
+  skipConsent: true
