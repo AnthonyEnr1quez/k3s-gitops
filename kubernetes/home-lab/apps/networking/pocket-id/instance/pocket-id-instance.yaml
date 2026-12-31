@@ -12,7 +12,6 @@ spec:
         name: pocket-id
         key: encryption-key
   appUrl: https://pocket-id.${EXTERNAL_HOSTNAME}
-  internalAppUrl: ${POCKET_ID_INTERNAL_URL}
   timezone: America/Chicago
   userManagement:
     allowUserSignups: disabled
