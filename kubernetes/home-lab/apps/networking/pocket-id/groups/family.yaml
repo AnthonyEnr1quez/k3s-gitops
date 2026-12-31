@@ -10,3 +10,4 @@ spec:
     userRefs:
       - name: admin-01
       - name: user-001
+      - name: user-002

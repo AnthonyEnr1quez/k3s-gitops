@@ -5,3 +5,4 @@ resources:
   - sops-secret.enc.yaml
   - admin-01.yaml
   - user-001.yaml
+  - user-002.yaml
