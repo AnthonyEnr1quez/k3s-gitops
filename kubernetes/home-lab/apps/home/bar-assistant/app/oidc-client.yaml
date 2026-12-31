@@ -8,7 +8,7 @@ spec:
   name: Bar Assistant
   launchUrl: https://bar-assistant.${INTERNAL_HOSTNAME}
   callbackUrls:
-    - https://bar-assistant.${INTERNAL_HOSTNAME}/bar/api/auth/sso/pocketid/callback
+    - https://bar-assistant.${INTERNAL_HOSTNAME}/oauth/callback
   allowedUserGroups:
     - name: admins
       namespace: networking

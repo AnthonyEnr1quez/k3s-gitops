@@ -57,7 +57,7 @@ spec:
                   secretKeyRef:
                     name: bar-assistant-oidc-credentials
                     key: client_secret
-              POCKETID_REDIRECT_URI: https://bar-assistant.${INTERNAL_HOSTNAME}/bar/api/auth/sso/pocketid/callback
+              POCKETID_REDIRECT_URI: https://bar-assistant.${INTERNAL_HOSTNAME}/oauth/callback
           cache:
             image:
               repository: public.ecr.aws/docker/library/redis
