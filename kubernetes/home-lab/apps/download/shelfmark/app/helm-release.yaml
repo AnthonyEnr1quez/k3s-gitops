@@ -79,6 +79,9 @@ spec:
                   secretKeyRef:
                     name: shelfmark-oidc-credentials
                     key: client_secret
+              HIDE_LOCAL_AUTH: "true"
+              DISABLE_LOCAL_AUTH: "true"
+              OIDC_AUTO_REDIRECT: "true"
               OIDC_BUTTON_LABEL: Pocket ID
               OIDC_USE_ADMIN_GROUP: "true"
               OIDC_ADMIN_GROUP: admins
