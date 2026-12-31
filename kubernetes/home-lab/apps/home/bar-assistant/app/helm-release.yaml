@@ -46,6 +46,7 @@ spec:
               CACHE_DRIVER: redis
               SESSION_DRIVER: redis
               ALLOW_REGISTRATION: false
+              ENABLE_PASSWORD_LOGIN: "false"
               POCKETID_BASE_URL: https://pocket-id.${EXTERNAL_HOSTNAME}
               POCKETID_CLIENT_ID:
                 valueFrom:
@@ -96,6 +97,7 @@ spec:
             env:
               API_URL: *api-url
               MEILISEARCH_URL: "https://{{ .Release.Name }}.${INTERNAL_HOSTNAME}/search"
+              REDIRECT_TO_SSO: "true"
     service:
       backend:
         controller: *app
