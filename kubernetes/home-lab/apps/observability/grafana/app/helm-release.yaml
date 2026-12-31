@@ -28,6 +28,7 @@ spec:
       GF_DATE_FORMATS_USE_BROWSER_LOCALE: true
       GF_SECURITY_ANGULAR_SUPPORT_ENABLED: true
       VAR_BLOCKY_URL: http://blocky-app.networking.svc.cluster.local:4000
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
       GF_AUTH_GENERIC_OAUTH_ENABLED: "true"
       GF_AUTH_GENERIC_OAUTH_NAME: Pocket ID
       GF_AUTH_GENERIC_OAUTH_SCOPES: openid profile email groups
