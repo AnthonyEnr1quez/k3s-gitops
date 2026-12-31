@@ -7,9 +7,10 @@ metadata:
 spec:
   name: Mealie
   notes: Mealie recipe manager
-  callbackUrls:
+  callbackUrls: &callbackUrls
     - https://mealie.${INTERNAL_HOSTNAME}/login
     - https://mealie.${EXTERNAL_HOSTNAME}/login
+  logoutCallbackUrls: *callbackUrls
   allowedUserGroups:
     - name: admins
       namespace: networking
