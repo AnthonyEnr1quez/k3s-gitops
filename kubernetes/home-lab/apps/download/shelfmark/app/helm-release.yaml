@@ -79,6 +79,7 @@ spec:
                   secretKeyRef:
                     name: shelfmark-oidc-credentials
                     key: client_secret
+              SESSION_COOKIE_SECURE: "true"
               HIDE_LOCAL_AUTH: "true"
               DISABLE_LOCAL_AUTH: "true"
               OIDC_AUTO_REDIRECT: "true"
