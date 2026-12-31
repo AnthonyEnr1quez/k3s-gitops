@@ -46,6 +46,18 @@ spec:
               CACHE_DRIVER: redis
               SESSION_DRIVER: redis
               ALLOW_REGISTRATION: false
+              POCKETID_BASE_URL: https://pocket-id.${EXTERNAL_HOSTNAME}
+              POCKETID_CLIENT_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: bar-assistant-oidc-credentials
+                    key: client_id
+              POCKETID_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: bar-assistant-oidc-credentials
+                    key: client_secret
+              POCKETID_REDIRECT_URI: https://bar-assistant.${INTERNAL_HOSTNAME}/bar/api/auth/sso/pocketid/callback
           cache:
             image:
               repository: public.ecr.aws/docker/library/redis
