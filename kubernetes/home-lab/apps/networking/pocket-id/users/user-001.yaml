@@ -1,0 +1,12 @@
+---
+# yaml-language-server: $schema=https://pocket-id-operator.pages.dev/schemas/pocketiduser_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUser
+metadata:
+  name: user-001
+spec:
+  admin: false
+  emailVerified: true
+  userID: 5ad7d6f3-a214-4c32-a410-1b615bfca614
+  userInfoSecretRef:
+    name: pocket-id-user-001

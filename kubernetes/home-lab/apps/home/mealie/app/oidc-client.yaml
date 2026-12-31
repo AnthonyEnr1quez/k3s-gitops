@@ -13,5 +13,7 @@ spec:
   allowedUserGroups:
     - name: admins
       namespace: networking
+    - name: family
+      namespace: networking
   pkceEnabled: true
   skipConsent: true
