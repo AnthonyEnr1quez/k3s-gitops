@@ -12,7 +12,6 @@ spec:
         name: pocket-id
         key: encryption-key
   appUrl: https://pocket-id.${EXTERNAL_HOSTNAME}
-  previousAppUrl: https://pocket-id.${INTERNAL_HOSTNAME}
   internalAppUrl: http://pocket-id.networking.svc.cluster.local:1411
   timezone: America/Chicago
   userManagement:
@@ -29,12 +28,10 @@ spec:
     existingClaim: pocket-id
   route:
     enabled: true
-    hostnames:
-      - pocket-id.${INTERNAL_HOSTNAME}
     parentRefs:
       - group: gateway.networking.k8s.io
         kind: Gateway
-        name: envoy-internal
+        name: envoy-external
         namespace: networking
         sectionName: https
   podTemplate:
