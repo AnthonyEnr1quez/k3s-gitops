@@ -35,7 +35,7 @@ spec:
               tag: 6.17.1@sha256:352b5d4ad44591093166a936bb81a5847bd77bb5c38b28952733738634941f9b
             env:
               TZ: America/Chicago
-              APP_URL: &api-url "https://{{ .Release.Name }}.${INTERNAL_HOSTNAME}/bar"
+              APP_URL: "https://{{ .Release.Name }}.${EXTERNAL_HOSTNAME}/bar"
               MEILISEARCH_HOST: http://localhost:7700
               MEILISEARCH_KEY:
                 valueFrom:
@@ -58,7 +58,7 @@ spec:
                   secretKeyRef:
                     name: bar-assistant-oidc-credentials
                     key: client_secret
-              POCKETID_REDIRECT_URI: https://bar-assistant.${INTERNAL_HOSTNAME}/oauth/callback
+              POCKETID_REDIRECT_URI: https://bar-assistant.${EXTERNAL_HOSTNAME}/oauth/callback
           cache:
             image:
               repository: public.ecr.aws/docker/library/redis
@@ -95,8 +95,8 @@ spec:
               repository: ghcr.io/karlomikus/salt-rim
               tag: 5.15.1@sha256:ec316d168789fbd16a36c40a390e594c516df9a40ebbb56cc2948b556e1ecd2e
             env:
-              API_URL: *api-url
-              MEILISEARCH_URL: "https://{{ .Release.Name }}.${INTERNAL_HOSTNAME}/search"
+              API_URL: /bar
+              MEILISEARCH_URL: /search
               REDIRECT_TO_SSO: "true"
     service:
       backend:
@@ -121,7 +121,7 @@ spec:
             sectionName: https
         hostnames:
           - "{{ .Release.Name }}.${INTERNAL_HOSTNAME}"
-        rules:
+        rules: &rules
           - matches:
             - path:
                 value: "/bar"
@@ -149,6 +149,16 @@ spec:
           - backendRefs:
             - name: bar-assistant-frontend
               port: *port
+      external:
+        enabled: true
+        kind: HTTPRoute
+        parentRefs:
+          - name: envoy-external
+            namespace: networking
+            sectionName: https
+        hostnames:
+          - "{{ .Release.Name }}.${EXTERNAL_HOSTNAME}"
+        rules: *rules
     persistence:
       data:
         existingClaim: "{{ .Release.Name }}"
