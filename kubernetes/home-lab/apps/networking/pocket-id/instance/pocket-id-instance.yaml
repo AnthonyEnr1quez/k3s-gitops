@@ -12,6 +12,7 @@ spec:
         name: pocket-id
         key: encryption-key
   appUrl: https://pocket-id.${INTERNAL_HOSTNAME}
+  internalAppUrl: http://pocket-id.networking.svc.cluster.local:1411
   timezone: America/Chicago
   podSecurityContext:
     runAsNonRoot: true

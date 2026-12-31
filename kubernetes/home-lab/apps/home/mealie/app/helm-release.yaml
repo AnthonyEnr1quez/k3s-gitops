@@ -42,11 +42,7 @@ spec:
               OIDC_PROVIDER_NAME: Pocket ID
               OIDC_AUTO_REDIRECT: "true"
               OIDC_REMEMBER_ME: "true"
-              OIDC_CONFIGURATION_URL:
-                valueFrom:
-                  secretKeyRef:
-                    name: mealie-oidc-credentials
-                    key: discovery_url
+              OIDC_CONFIGURATION_URL: http://pocket-id.networking.svc.cluster.local:1411/.well-known/openid-configuration
               OIDC_CLIENT_ID:
                 valueFrom:
                   secretKeyRef:
