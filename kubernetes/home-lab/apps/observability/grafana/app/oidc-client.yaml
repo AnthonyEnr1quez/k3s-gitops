@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://pocket-id-operator.pages.dev/schemas/pocketidoidcclient_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: grafana
+spec:
+  name: Grafana
+  launchUrl: https://grafana.${INTERNAL_HOSTNAME}
+  callbackUrls:
+    - https://grafana.${INTERNAL_HOSTNAME}/login/generic_oauth
+  allowedUserGroups:
+    - name: admins
+      namespace: networking
+  pkceEnabled: true
+  skipConsent: true
