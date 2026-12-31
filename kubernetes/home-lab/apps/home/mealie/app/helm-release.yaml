@@ -37,6 +37,26 @@ spec:
               TZ: America/Chicago
               BASE_URL: https://mealie.${INTERNAL_HOSTNAME}
               TOKEN_TIME: 720
+              OIDC_AUTH_ENABLED: "true"
+              OIDC_SIGNUP_ENABLED: "true"
+              OIDC_PROVIDER_NAME: Pocket ID
+              OIDC_AUTO_REDIRECT: "true"
+              OIDC_REMEMBER_ME: "true"
+              OIDC_CONFIGURATION_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: mealie-oidc-credentials
+                    key: discovery_url
+              OIDC_CLIENT_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: mealie-oidc-credentials
+                    key: client_id
+              OIDC_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: mealie-oidc-credentials
+                    key: client_secret
             resources:
               requests:
                 cpu: 10m

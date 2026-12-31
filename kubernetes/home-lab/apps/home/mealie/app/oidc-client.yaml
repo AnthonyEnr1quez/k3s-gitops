@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://pocket-id-operator.pages.dev/schemas/pocketidoidcclient_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: mealie
+spec:
+  name: Mealie
+  notes: Mealie recipe manager
+  callbackUrls:
+    - https://mealie.${INTERNAL_HOSTNAME}/login
+  pkceEnabled: true
+  skipConsent: true
