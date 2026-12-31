@@ -6,7 +6,6 @@ metadata:
   name: shelfmark
 spec:
   name: Shelfmark
-  notes: Shelfmark book search and downloads
   launchUrl: https://shelfmark.${EXTERNAL_HOSTNAME}
   callbackUrls: &callbackUrls
     - https://shelfmark.${INTERNAL_HOSTNAME}/api/auth/oidc/callback
