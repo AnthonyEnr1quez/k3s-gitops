@@ -31,6 +31,7 @@ spec:
   dependsOn:
     - name: pocket-id-operator
     - name: cluster-secrets
+    - name: cluster-variables
     - name: envoy-gateway-gateways
     - name: sops-secrets-operator
     - name: volsync
@@ -58,6 +59,8 @@ spec:
     substituteFrom:
       - kind: Secret
         name: hostnames
+      - kind: ConfigMap
+        name: pocket-id-urls
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
 apiVersion: kustomize.toolkit.fluxcd.io/v1

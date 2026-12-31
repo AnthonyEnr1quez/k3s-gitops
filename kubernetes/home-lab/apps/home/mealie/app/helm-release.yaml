@@ -43,7 +43,7 @@ spec:
               OIDC_AUTO_REDIRECT: "true"
               OIDC_REMEMBER_ME: "true"
               OIDC_SIGNOUT_ENABLED: "true"
-              OIDC_CONFIGURATION_URL: http://pocket-id.networking.svc.cluster.local:1411/.well-known/openid-configuration
+              OIDC_CONFIGURATION_URL: ${POCKET_ID_DISCOVERY_URL}
               OIDC_CLIENT_ID:
                 valueFrom:
                   secretKeyRef:

@@ -12,5 +12,9 @@ configMapGenerator:
   - PLEX_IP_ADDRESS=192.168.0.232
   - JELLYFIN_IP_ADDRESS=192.168.0.233
   - OMADA_IP_ADDRESS=192.168.0.234
+- name: pocket-id-urls
+  literals:
+  - POCKET_ID_INTERNAL_URL=http://pocket-id.networking.svc.cluster.local:1411
+  - POCKET_ID_DISCOVERY_URL=http://pocket-id.networking.svc.cluster.local:1411/.well-known/openid-configuration
 generatorOptions:
   disableNameSuffixHash: true

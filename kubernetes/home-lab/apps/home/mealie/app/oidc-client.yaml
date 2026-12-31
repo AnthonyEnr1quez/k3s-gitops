@@ -7,6 +7,7 @@ metadata:
 spec:
   name: Mealie
   notes: Mealie recipe manager
+  launchUrl: https://mealie.${EXTERNAL_HOSTNAME}
   callbackUrls: &callbackUrls
     - https://mealie.${INTERNAL_HOSTNAME}/login
     - https://mealie.${EXTERNAL_HOSTNAME}/login

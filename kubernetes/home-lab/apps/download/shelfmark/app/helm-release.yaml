@@ -68,7 +68,7 @@ spec:
               QBITTORRENT_CATEGORY: books
               HARDLINK_TORRENTS: true
               AUTH_METHOD: oidc
-              OIDC_DISCOVERY_URL: http://pocket-id.networking.svc.cluster.local:1411/.well-known/openid-configuration
+              OIDC_DISCOVERY_URL: ${POCKET_ID_DISCOVERY_URL}
               OIDC_CLIENT_ID:
                 valueFrom:
                   secretKeyRef:
