@@ -1,0 +1,37 @@
+---
+# yaml-language-server: $schema=https://pocket-id-operator.pages.dev/schemas/pocketidinstance_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDInstance
+metadata:
+  name: pocket-id
+spec:
+  deploymentType: StatefulSet
+  encryptionKey:
+    valueFrom:
+      secretKeyRef:
+        name: pocket-id
+        key: encryption-key
+  appUrl: https://pocket-id.${INTERNAL_HOSTNAME}
+  timezone: America/Chicago
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: ${VOLSYNC_PUID}
+    runAsGroup: ${VOLSYNC_PGID}
+    fsGroup: ${VOLSYNC_PGID}
+    fsGroupChangePolicy: OnRootMismatch
+    seccompProfile: { type: RuntimeDefault }
+  persistence:
+    enabled: true
+    existingClaim: pocket-id
+  route:
+    enabled: true
+    parentRefs:
+      - group: gateway.networking.k8s.io
+        kind: Gateway
+        name: envoy-internal
+        namespace: networking
+        sectionName: https
+  podTemplate:
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: loreto
