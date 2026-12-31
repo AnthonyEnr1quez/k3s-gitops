@@ -26,6 +26,8 @@ spec:
     controllers:
       cleanuparr:
         type: statefulset
+        annotations:
+          secret.reloader.stakater.com/auto: "true"
         containers:
           app:
             image:

@@ -26,6 +26,8 @@ spec:
     controllers:
       bar-assistant:
         type: statefulset
+        annotations:
+          secret.reloader.stakater.com/auto: "true"
         containers:
           api:
             image:

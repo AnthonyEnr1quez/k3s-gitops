@@ -28,6 +28,8 @@ spec:
     controllers:
       calibre:
         type: statefulset
+        annotations:
+          secret.reloader.stakater.com/auto: "true"
         containers:
           app:
             image:

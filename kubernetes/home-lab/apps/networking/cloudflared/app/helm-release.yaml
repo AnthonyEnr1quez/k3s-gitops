@@ -25,6 +25,8 @@ spec:
       cloudflared:
         replicas: 2
         strategy: RollingUpdate
+        annotations:
+          secret.reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
