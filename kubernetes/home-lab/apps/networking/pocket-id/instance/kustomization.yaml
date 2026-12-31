@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - sops-secret.enc.yaml
   - pocket-id-instance.yaml
+  - pocket-id-external-route.yaml
