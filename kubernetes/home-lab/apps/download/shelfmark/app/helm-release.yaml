@@ -53,6 +53,8 @@ spec:
               TZ: America/Chicago
               CALIBRE_WEB_URL: https://calibre.${INTERNAL_HOSTNAME}
               SEARCH_MODE: universal
+              DEFAULT_RELEASE_SOURCE: prowlarr
+              DEFAULT_RELEASE_SOURCE_AUDIOBOOK: prowlarr
               HARDCOVER_ENABLED: true
               METADATA_PROVIDER: hardcover
               INGEST_DIR: /data/media/books/import
@@ -64,6 +66,14 @@ spec:
               PROWLARR_INDEXERS: "" # all
               PROWLARR_AUTO_EXPAND: true
               PROWLARR_TORRENT_CLIENT: qbittorrent
+              AA_ENABLED: false
+              DIRECT_DOWNLOAD_ENABLED: false
+              ABB_ENABLED: false
+              JACKETT_ENABLED: false
+              LIBGEN_SEARCH_ENABLED: false
+              NEWZNAB_ENABLED: false
+              SLSKD_ENABLED: false
+              WEBSHARE_ENABLED: false
               QBITTORRENT_URL: http://qbittorrent:8080
               QBITTORRENT_CATEGORY: books
               HARDLINK_TORRENTS: true
