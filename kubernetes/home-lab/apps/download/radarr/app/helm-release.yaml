@@ -35,6 +35,23 @@ spec:
               tag: 7.2.0.11156@sha256:fdb20f9fc00c36a098ba237c1d21e296e1234c8754ce07d828be164d19040b45
             env:
               TZ: America/Chicago
+              RADARR__AUTH__METHOD: Oidc
+              RADARR__AUTH__REQUIRED: Enabled
+              RADARR__AUTH__OIDCAUTHORITY: https://pocket-id.${EXTERNAL_HOSTNAME}
+              RADARR__AUTH__OIDCCLIENTID:
+                valueFrom:
+                  secretKeyRef:
+                    name: radarr-oidc-credentials
+                    key: client_id
+              RADARR__AUTH__OIDCCLIENTSECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: radarr-oidc-credentials
+                    key: client_secret
+              RADARR__AUTH__OIDCUSERIDENTIFIER: 365a3fda-ab0e-4375-a129-2261c44526d6
+              RADARR__AUTH__OIDCSCOPES: openid email profile
+              RADARR__AUTH__OIDCPROVIDERNAME: Pocket ID
+              RADARR__SERVER__TRUSTEDNETWORKS: 10.42.0.0/16,10.43.0.0/16
     defaultPodOptions:
       nodeSelector:
         kubernetes.io/hostname: ${NODE}
