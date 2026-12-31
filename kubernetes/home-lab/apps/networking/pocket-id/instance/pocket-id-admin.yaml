@@ -6,6 +6,7 @@ metadata:
   name: admin-01
 spec:
   admin: true
+  emailVerified: true
   userID: 365a3fda-ab0e-4375-a129-2261c44526d6
   userInfoSecretRef:
     name: pocket-id-admin-01
