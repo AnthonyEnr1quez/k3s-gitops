@@ -15,3 +15,4 @@ resources:
   - requestrr/ks.yaml
   - seerr/ks.yaml
   - cleanuparr/ks.yaml
+  - recyclarr/ks.yaml
