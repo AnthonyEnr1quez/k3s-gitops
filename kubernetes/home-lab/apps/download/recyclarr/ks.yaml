@@ -10,6 +10,8 @@ spec:
   dependsOn:
     - name: cluster-secrets
     - name: envoy-gateway-gateways
+    - name: pocket-id
+    - name: pocket-id-groups
     - name: sops-secrets-operator
     - name: volsync
   commonMetadata:

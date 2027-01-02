@@ -28,6 +28,16 @@ spec:
     apiKey:
       existingSecret: recyclarr
       existingSecretKey: RECYCLARR_API_KEY
+    auth:
+      oidc:
+        issuer: https://pocket-id.${EXTERNAL_HOSTNAME}
+        clientId:
+          existingSecret: recyclarr-oidc-credentials
+          existingSecretKey: client_id
+        clientSecret:
+          existingSecret: recyclarr-oidc-credentials
+          existingSecretKey: client_secret
+        redirectUrl: https://recyclarr.${INTERNAL_HOSTNAME}/auth/oidc/callback
     configs:
       existingConfigMap: recyclarr-configmap
     env:
